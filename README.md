@@ -150,9 +150,3 @@ Perintah ini akan otomatis menyapu bersih cache konfigurasi, rute (*routes cache
 ---
 
 *Dibuat dengan 💻 dan Semangat Coding Tinggi demi Menjadi Programmer Hebat di Masa Depan.*
-
-```
-
-Silakan langsung blok semua isi di dalam kotak abu-abu di atas, buka file `README.md` kamu, timpa semuanya, lalu simpan. Proyekmu di GitHub dijamin langsung terlihat profesional sekaligus informatif!
-
-```
