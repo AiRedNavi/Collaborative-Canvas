@@ -19,4 +19,17 @@ class NotepadHistory extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+    public function render()
+    {
+        // 🌟 Ubah 'user' menjadi 'editor' sesuai nama fungsi di modelmu
+        $histories = NotepadHistory::with('editor')
+            ->where('notepad_id', $this->notepadId)
+            ->latest()
+            ->take(10)
+            ->get();
+
+        return view('livewire.notepad-editor', [
+            'histories' => $histories
+        ])->layout('layouts.app');
+    }
 }

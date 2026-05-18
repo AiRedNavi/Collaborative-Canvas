@@ -3,27 +3,26 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\NotepadController;
 use App\Livewire\NotepadEditor;
-use App\Models\Notepad;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
+// ==========================================
+// RUTE YANG BISA DIAKSES PUBLIK / SPESIFIK
+// ==========================================
+// DAFTARKAN RUTE EDITOR LIVEWIRE DI SINI:
+Route::get('/notepad/{token}', NotepadEditor::class)->name('notepad.edit');
 
 // ==========================================
 // RUTE YANG DIKUNCI (HARUS LOGIN DULU)
 // ==========================================
 Route::middleware('auth')->group(function () {
     
-    // Pindahkan halaman utama ke sini agar langsung melempar user ke halaman login jika belum autentikasi
-   Route::get('/', function () {
-        // 1. Ambil data dari database dan simpan ke variabel $notepads
-        $notepads = \App\Models\Notepad::where('user_id', auth()->id())->latest()->get();
-        
-        // 2. Lempar variabel tersebut ke view index
-        return view('index', compact('notepads'));
-    });
+    // 🌟 PERBAIKAN UTAMA: Arahkan halaman utama langsung ke NotepadController
+    // Ini akan memanggil fungsi index() yang sudah kita buat untuk menampilkan notepad sendiri & share
+    Route::get('/', [NotepadController::class, 'index'])->name('home');
 
-    // Rute Dashboard bawaan Breeze (Bisa dipertahankan atau dihapus jika halaman utamanya sudah menjadi index)
+    // Rute Dashboard bawaan Breeze dilempar ke halaman utama saja
     Route::get('/dashboard', function () {
-    return redirect('/');
+        return redirect('/');
     })->name('dashboard');
 
     // Rute Pengelolaan Profil
@@ -34,13 +33,12 @@ Route::middleware('auth')->group(function () {
     // Rute Pengelolaan Notepad
     Route::get('/notepads/create', [NotepadController::class, 'create'])->name('notepads.create');
     Route::post('/notepads', [NotepadController::class, 'store'])->name('notepads.store');
+    
+    // Rute untuk bergabung ke kolaborasi menggunakan kode undangan
+    Route::post('/notepads/join', [NotepadController::class, 'join'])->name('notepads.join');
 
-    // DAFTARKAN RUTE EDITOR LIVEWIRE DI SINI:
-    Route::get('/notepad/{token}', NotepadEditor::class)->name('notepad.edit');
-
-    // Rute profil & notepad create lainnya...
-    Route::get('/notepads/create', [NotepadController::class, 'create'])->name('notepads.create');
-    Route::post('/notepads', [NotepadController::class, 'store'])->name('notepads.store');
+    // Rute untuk hapus notepad
+    Route::delete('/notepads/{notepad}', [NotepadController::class, 'destroy'])->name('notepads.destroy');
 });
 
 // ==========================================
