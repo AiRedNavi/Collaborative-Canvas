@@ -1,20 +1,6 @@
-Mantap, paham banget maksud kamu! Kamu mau teks `README.md` buatan kita langsung digabung ke dalam kerangka default bawaan Laravel (beserta logo dan *badges*-nya), tetapi isinya diganti total dengan panduan proyek **GDocsLike** milikmu.
-
-Berikut adalah isi utuh **satu file penuh** untuk kamu salin langsung tanpa terpisah-pisah:
-
-```markdown
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
 # GDocsLike - Real-Time Collaborative Notepad Application
 
-Aplikasi editor dokumen (notepad) berbasis web yang memungkinkan pengguna untuk membuat, mengedit, dan berkolaborasi secara langsung (*real-time*) menggunakan kode undangan unik 6 digit. Aplikasi ini dibangun menggunakan framework **Laravel 13**, **Livewire**, dan **Alpine.js**.
+Aplikasi editor dokumen (notepad) berbasis web yang memungkinkan pengguna untuk membuat, mengedit, dan berkolaborasi secara langsung (*real-time*) menggunakan kode undangan unik 6 digit. Aplikasi ini dibangun menggunakan framework **Laravel 13**, **Livewire**
 
 ---
 
